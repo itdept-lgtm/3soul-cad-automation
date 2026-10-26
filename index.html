@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ef">
+  <title>3Soul CAD Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <section class="auth-screen" id="loginScreen">
+    <div class="auth-art">
+      <img src="assets/3-soul-logo.png" alt="3Soul">
+      <div class="auth-art-copy">
+        <span class="eyebrow">TRUE TO YOU</span>
+        <h1>Thoughtful design.<br>Made yours.</h1>
+        <p>A considered workspace for jewellery design and estimation.</p>
+      </div>
+    </div>
+    <form class="auth-card" id="loginForm">
+      <div class="brand-mark">3<span>SOUL</span></div>
+      <p class="eyebrow">3SOUL CAD STUDIO</p>
+      <h2>Welcome back</h2>
+      <p class="muted">Sign in to continue to your design workspace.</p>
+      <label for="loginEmail">Email address</label>
+      <input id="loginEmail" type="email" placeholder="you@company.com" autocomplete="username" required>
+      <label for="loginPassword">Password</label>
+      <div class="password-wrap">
+        <input id="loginPassword" type="password" placeholder="Enter any demo password" autocomplete="current-password" required>
+        <button type="button" class="text-button" id="togglePassword" aria-label="Show password">Show</button>
+      </div>
+      <div class="auth-options">
+        <label class="check-label"><input type="checkbox" id="rememberMe"> Remember me</label>
+        <button type="button" class="text-button" id="forgotPassword">Forgot password?</button>
+      </div>
+      <button class="button button-primary full-width" type="submit">Continue to studio <span aria-hidden="true">↗</span></button>
+      <p class="demo-note"><span class="status-dot"></span> Demo sign-in only. No password is sent or saved.</p>
+    </form>
+  </section>
+
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <a class="sidebar-brand" href="#" aria-label="3Soul CAD Studio home">
+        <span class="brand-mark">3<span>SOUL</span></span>
+        <span class="brand-caption">CAD STUDIO</span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="side-link" data-nav="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+        <button class="side-link active" data-nav="new"><span class="nav-icon">＋</span>New estimate</button>
+        <button class="side-link" data-nav="library"><span class="nav-icon">◇</span>Design library</button>
+        <button class="side-link" data-nav="variations"><span class="nav-icon">▦</span>Price variations</button>
+        <button class="side-link" data-nav="reports"><span class="nav-icon">▤</span>Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="side-link" data-nav="settings"><span class="nav-icon">⚙</span>Settings</button>
+        <div class="profile-mini">
+          <div class="avatar">3S</div>
+          <div><strong id="profileEmail">Studio user</strong><span>Demo workspace</span></div>
+          <button class="icon-button" id="signOut" aria-label="Sign out" title="Sign out">↗</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="pageTitle">New estimate</strong></div>
+        <div class="topbar-actions"><span class="demo-pill"><span class="status-dot"></span> AI image analysis</span><button class="help-button" id="helpButton">Help <span>?</span></button></div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="welcome-row">
+          <div><p class="eyebrow">DESIGN & ESTIMATE</p><h1 id="screenHeading">Start with a photograph</h1><p class="muted" id="screenSubheading">Upload one jewellery image to begin your estimate.</p></div>
+          <div class="estimate-badge"><span>ESTIMATE</span><strong id="estimateNumber">3S — DRAFT</strong></div>
+        </section>
+
+        <nav class="stepper" aria-label="Estimate workflow">
+          <button class="step-item active" data-step-link="1"><span class="step-number">01</span><span>Upload</span></button>
+          <span class="step-connector"></span>
+          <button class="step-item" data-step-link="2"><span class="step-number">02</span><span>CAD preview</span></button>
+          <span class="step-connector"></span>
+          <button class="step-item" data-step-link="3"><span class="step-number">03</span><span>Analysis</span></button>
+          <span class="step-connector"></span>
+          <button class="step-item" data-step-link="4"><span class="step-number">04</span><span>Review</span></button>
+          <span class="step-connector"></span>
+          <button class="step-item" data-step-link="5"><span class="step-number">05</span><span>Estimate</span></button>
+          <span class="step-connector"></span>
+          <button class="step-item" data-step-link="6"><span class="step-number">06</span><span>Report</span></button>
+        </nav>
+
+        <section class="workflow-screen" id="screen1" data-screen="1">
+          <div class="panel upload-layout">
+            <div class="upload-copy">
+              <span class="round-icon">✧</span>
+              <p class="eyebrow">A SIMPLE FIRST STEP</p>
+              <h2>Bring your design<br>into focus.</h2>
+              <p class="muted">Choose a clear jewellery photo. OpenAI will suggest visible details and create overall, front, left, right, and top concept views for staff review.</p>
+              <ul class="check-list"><li>One image is all you need</li><li>No measurements required up front</li><li>Image-based values are always approximate</li></ul>
+              <div class="privacy-note"><span>◈</span> The image is sent to OpenAI for analysis and is not saved by this app.</div>
+            </div>
+            <div class="upload-column">
+              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose jewellery image">
+                <div class="upload-placeholder" id="uploadPlaceholder">
+                  <div class="upload-icon">↑</div><h3>Drop your image here</h3><p>or browse files from your device</p>
+                  <button type="button" class="button button-outline" id="browseButton">Browse image</button>
+                  <span class="file-hint">JPG, PNG or WEBP · up to 15 MB</span>
+                </div>
+                <div class="preview-wrap hidden" id="uploadPreviewWrap">
+                  <img id="uploadPreview" alt="Uploaded jewellery preview">
+                  <div class="preview-overlay"><span class="file-name" id="uploadFileName"></span><div><button type="button" class="button button-light button-small" id="replaceImage">Replace</button><button type="button" class="button button-danger-ghost button-small" id="removeImage">Remove</button></div></div>
+                </div>
+              </div>
+              <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden>
+              <p class="field-error hidden" id="uploadError" role="alert"></p>
+              <div class="upload-actions"><span class="muted small">Your image is sent to OpenAI for analysis and image generation; API usage may be billed.</span><button type="button" class="button button-primary" id="analyseButton" disabled>Analyse & create views <span>→</span></button></div>
+              <div class="analysis-progress hidden" id="analysisProgress"><span class="spinner"></span><span>Sending image to OpenAI for visual analysis…</span></div>
+            </div>
+          </div>
+          <div class="screen-footer"><span class="muted small">Step 1 of 6 · Image upload</span><button class="button button-primary" data-continue="1" id="uploadContinue" disabled>View analysis workflow <span>→</span></button></div>
+        </section>
+
+        <section class="workflow-screen hidden" id="screen2" data-screen="3">
+          <div class="notice notice-demo"><span>✧</span><div><strong>AI image analysis · staff review required</strong><p>Results are visual estimates, not measurements. The AI cannot confirm diamond origin, exact dimensions, or metal purity. Verify each detail with staff before estimating.</p></div></div>
+          <div class="panel analysis-layout">
+            <div class="analysis-image-column"><div class="section-heading"><div><p class="eyebrow">SOURCE IMAGE</p><h2>Your jewellery</h2></div><button class="text-button" data-goto="1">Change image</button></div><div class="analysis-image-frame"><img id="analysisImage" alt="Uploaded jewellery"></div><div class="analysis-cad-card"><div class="mini-concept-ring"><i></i></div><div><strong>CAD not generated</strong><span>CAD generation is a later phase</span></div><button class="text-button" data-goto="2">View placeholder</button></div><div class="image-caption"><span class="status-dot"></span> Image is held in this browser session; the app does not save it</div></div>
+            <div class="analysis-results"><div class="section-heading"><div><p class="eyebrow">AI-SUGGESTED DETAILS</p><h2>Visual overview</h2></div><span class="tag tag-gold">Needs staff review</span></div>
+              <div class="result-grid">
+                <div class="result-card"><span>Category</span><strong id="analysisCategory">Not analysed</strong><small>AI suggestion</small></div>
+                <div class="result-card"><span>Visible metal colour</span><strong id="analysisMetalColor">Not identified</strong><small>Purity is not inferred from appearance</small></div>
+                <div class="result-card"><span>Setting type</span><strong id="analysisSettingType">Not identified</strong><small>AI suggestion</small></div>
+                <div class="result-card"><span>Stone groups</span><strong id="analysisStoneCount">0 components</strong><small>Separate shape/quantity estimates</small></div>
+              </div>
+              <div class="table-scroll analysis-stone-table"><table class="edit-table"><thead><tr><th>Diamond group</th><th>Suggested shape</th><th>Visible quantity</th><th>Approx. size / carat</th></tr></thead><tbody id="analysisStoneRows"></tbody></table></div>
+              <div class="confidence-note" id="analysisConfidence">AI analysis has not run.</div>
+            </div>
+          </div>
+          <div class="screen-footer"><button class="button button-outline" data-back="3">← Back</button><span class="muted small">AI suggestions only · Verify before estimation</span><button class="button button-primary" data-continue="3">Review specifications <span>→</span></button></div>
+        </section>
+
+        <section class="workflow-screen hidden" id="screen3" data-screen="4">
+          <div class="notice notice-review"><span>✎</span><div><strong>Staff review required</strong><p>AI-suggested values are approximate. Confirm measurements against the actual design before use.</p></div></div>
+          <div class="review-grid">
+            <div class="review-main">
+              <details class="panel accordion" open><summary><span><b>01</b> Jewellery details</span><span class="accordion-chevron">⌄</span></summary><div class="accordion-content"><div class="form-grid">
+                <label>Category <span class="origin-label">AI suggested</span><select data-field="category"><option>Ring</option><option>Necklace</option><option>Earrings</option><option>Bracelet</option><option>Pendant</option><option>Other</option></select></label>
+                <label>Subcategory <select data-field="subcategory"><option>Solitaire</option><option>Halo</option><option>Band</option><option>Cluster</option><option>Other</option></select></label>
+                <label>Setting type <select data-field="setting"><option>Prong</option><option>Bezel</option><option>Pavé</option><option>Channel</option><option>Other</option></select></label>
+                <label>Design reference <input data-field="reference" placeholder="Optional reference"></label>
+              </div></div></details>
+              <details class="panel accordion"><summary><span><b>02</b> Metal details</span><span class="accordion-chevron">⌄</span></summary><div class="accordion-content"><div class="form-grid">
+                <label>Metal <select data-field="metal"><option value="">Not identified</option><option>Gold</option><option>Platinum</option><option>Silver</option><option>Other</option></select></label>
+                <label>Purity <select data-field="purity"><option value="">Not identified</option><option>9K</option><option>10K</option><option>11K</option><option>14K</option><option>15K</option><option>17K</option><option>18K</option><option>19K</option><option>21K</option><option>22K</option><option>24K</option></select></label>
+                <label>Colour <select data-field="metalColor"><option value="">Not identified</option><option>Yellow</option><option>White</option><option>Rose</option><option>Two-tone</option></select></label>
+                <label>Approx. weight (g) <input data-field="weight" type="number" min="0" step="0.01" value="0"></label>
+              </div><p class="field-hint">Weight is an editable estimate; verify against the approved CAD model.</p></div></details>
+              <details class="panel accordion" open><summary><span><b>03</b> Diamond details <span class="count-badge" id="stoneCount">0 components</span></span><span class="accordion-chevron">⌄</span></summary><div class="accordion-content"><div class="table-scroll"><table class="edit-table"><thead><tr><th>Group</th><th>Shape</th><th>Size (mm)</th><th>Qty</th><th>Total ct</th><th>Setting</th><th></th></tr></thead><tbody id="stoneRows"></tbody></table></div><button type="button" class="button button-outline button-small add-row" id="addStone">＋ Add diamond group</button><p class="field-hint">AI-suggested values are approximate; verify them with staff.</p></div></details>
+              <details class="panel accordion"><summary><span><b>04</b> Other gemstones</span><span class="accordion-chevron">⌄</span></summary><div class="accordion-content"><div class="form-grid"><label>Gemstone <input data-field="gemstone" placeholder="None / specify"></label><label>Colour <input data-field="gemColor" placeholder="Optional"></label><label>Quantity <input data-field="gemQty" type="number" min="0" placeholder="—"></label><label>Notes <input data-field="gemNotes" placeholder="Optional details"></label></div></div></details>
+              <details class="panel accordion"><summary><span><b>05</b> Additional notes & assumptions</span><span class="accordion-chevron">⌄</span></summary><div class="accordion-content"><label>Notes for CAD and estimation<textarea data-field="notes" rows="4" placeholder="Record assumptions, customer requirements or measurements to confirm."></textarea></label></div></details>
+            </div>
+            <aside class="panel review-status"><p class="eyebrow">SPECIFICATION STATUS</p><div class="status-line"><span class="status-ring">!</span><div><strong id="reviewStatusLabel">Needs review</strong><p>Approximate values need staff confirmation.</p></div></div><div class="status-legend"><span><i class="legend-dot ai"></i> AI suggested</span><span><i class="legend-dot changed"></i> Manually changed</span><span><i class="legend-dot verified"></i> Staff verified</span></div><label class="check-label labgrown-confirm"><input type="checkbox" id="labGrownConfirm"> I confirm all included diamond groups are lab-grown; natural stones are excluded.</label><button type="button" class="button button-outline full-width" id="saveChanges">Save changes</button><button type="button" class="button button-primary full-width" id="confirmSpecs">Confirm specifications <span>→</span></button><p class="field-hint">Staff confirmation is required before the estimate step.</p></aside>
+          </div>
+          <div class="screen-footer"><button class="button button-outline" data-back="4">← Back</button><span class="muted small">All fields can be updated later</span><button class="button button-primary" data-continue="4">Continue to estimate <span>→</span></button></div>
+        </section>
+
+        <section class="workflow-screen hidden" id="screen4" data-screen="2">
+          <div class="notice notice-demo"><span>◇</span><div><strong>AI-generated visual concepts · not true 3D CAD</strong><p>These separate views are generated from one photo. AI may invent or change details on hidden sides, and views are not dimensionally accurate, rotatable, editable, or suitable for manufacturing. STEP/STL export is not available.</p></div></div>
+          <div class="cad-layout">
+            <div class="cad-main panel">
+              <div class="cad-reference-strip"><img id="cadSourceImage" alt="Original jewellery image"><div><span class="eyebrow">UPLOADED REFERENCE</span><strong id="cadReferenceName">Jewellery photograph</strong><small id="cadGroupSummary">No analysis results yet</small></div><span class="tag tag-neutral">AI concept views</span></div>
+              <div class="cad-toolbar"><div><p class="eyebrow">AI IMAGE VIEWS</p><h2>Design preview</h2></div><div class="cad-toolbar-actions"><button class="button button-outline button-small" id="generateCad">Generate 5 views</button><button class="button button-primary button-small hidden" id="regenerateCad">Regenerate all views</button></div></div>
+              <div class="cad-views" role="tablist" aria-label="AI-generated jewellery views"><button class="active" data-view="overall" disabled>Overall</button><button data-view="front" disabled>Front</button><button data-view="left" disabled>Left</button><button data-view="right" disabled>Right</button><button data-view="top" disabled>Top</button></div>
+              <div class="cad-stage" id="cadStage" data-view="overall"><div class="cad-empty-state" id="cadEmptyState">AI angle views will appear here after image analysis.</div><img class="cad-view-image hidden" id="cadViewImage" alt="AI-generated jewellery design concept"><div class="cad-watermark hidden" id="cadGeneratedBadge">AI CONCEPT · NOT CAD</div><span class="cad-stage-label" id="cadViewLabel">Overall / three-quarter · AI concept</span><div class="cad-controls"><button class="icon-button" id="zoomOut" aria-label="Zoom out">−</button><span id="zoomLabel">100%</span><button class="icon-button" id="zoomIn" aria-label="Zoom in">＋</button></div></div>
+              <div class="cad-progress hidden" id="cadProgress" role="status"><span class="spinner"></span><span id="cadProgressMessage">Generating five AI design views. This may take a minute…</span></div>
+              <div class="cad-actions-bottom"><div><span class="field-hint">Images only · no editable model or CAD file</span></div></div>
+            </div>
+            <aside class="panel cad-specs"><p class="eyebrow">SOURCE PHOTO</p><h3>Design reference</h3><p class="field-hint">The AI generates a separate concept image for each angle. Unseen details are guesses; verify the actual item with your design team.</p><div class="cad-source-large"><img id="cadSourceDetailImage" alt="Uploaded jewellery reference"></div></aside>
+          </div>
+          <div class="screen-footer"><button class="button button-outline" data-back="2">← Back</button><span class="muted small">Preview only · Not manufacturing-ready</span><button class="button button-primary" data-continue="2">Continue to analysis <span>→</span></button></div>
+        </section>
+
+        <section class="workflow-screen hidden" id="screen5" data-screen="5">
+          <div class="notice notice-review"><span>₹</span><div><strong>Manual demo calculator · Lab-grown diamonds only</strong><p>Enter your own rates. No 3Soul prices are included. The 3% GST default is shown as a sample from the reference PDF; confirm the applicable rate.</p></div></div>
+          <div class="estimate-layout">
+            <div class="estimate-main">
+              <div class="panel estimate-spec-panel"><div class="section-heading"><div><p class="eyebrow">ESTIMATE INPUTS</p><h2>Specifications & rates</h2></div><span class="tag tag-gold">Sample/manual values</span></div>
+                <div class="form-grid estimate-form">
+                  <label>Gold purity<select data-estimate="purity"><option>9K</option><option>10K</option><option>11K</option><option>14K</option><option>15K</option><option>17K</option><option>18K</option><option>19K</option><option>21K</option><option>22K</option><option>24K</option></select></label>
+                  <label>Metal colour<select data-estimate="metalColor"><option>Yellow</option><option>White</option><option>Rose</option><option>Two-tone</option></select></label>
+                  <label>Gold weight (g)<input data-estimate="goldWeight" type="number" min="0" step="0.01" placeholder="Enter weight"></label>
+                  <label>Gold rate (₹ / g)<input data-estimate="goldRate" type="number" min="0" step="0.01" placeholder="Manual rate"></label>
+                  <label>Diamond shape<select data-estimate="diamondShape"><option>Round</option><option>Princess</option><option>Oval</option><option>Pear</option><option>Other</option></select></label>
+                  <label>Diamond colour<input data-estimate="diamondColor" placeholder="e.g. D–F"></label>
+                  <label>Diamond clarity<input data-estimate="diamondClarity" placeholder="e.g. VS"></label>
+                  <label>Total diamond carat<input data-estimate="diamondCarat" type="number" readonly></label>
+                  <label>Total diamond quantity<input data-estimate="diamondQty" type="number" readonly></label>
+                  <label>Default diamond rate (₹ / ct)<input data-estimate="diamondRate" type="number" min="0" step="0.01" placeholder="Optional manual rate"></label>
+                  <label>Coloured stone cost (₹)<input data-estimate="colorStoneCost" type="number" min="0" step="0.01" placeholder="Optional manual amount"></label>
+                  <label>Labour & setting (₹)<input data-estimate="labour" type="number" min="0" step="0.01" placeholder="Manual amount"></label>
+                  <label>Certification (₹)<input data-estimate="certification" type="number" min="0" step="0.01" placeholder="Optional"></label>
+                  <label>Other charges (₹)<input data-estimate="otherCharges" type="number" min="0" step="0.01" placeholder="Optional"></label>
+                  <label>GST (%) · reference sample<input data-estimate="gstPercent" type="number" min="0" step="0.01"></label>
+                </div>
+                <div class="diamond-rate-section"><h3>Lab-grown diamond component rates</h3><p class="field-hint">Set a separate rate per carat for each shape/group. The default rate above is used only when a group rate is blank.</p><div class="table-scroll"><table class="edit-table estimate-stone-table"><thead><tr><th>Group</th><th>Shape</th><th>Qty</th><th>Total ct</th><th>Rate / ct (₹)</th><th>Component cost</th></tr></thead><tbody id="estimateStoneRows"></tbody></table></div></div>
+                <div class="estimate-actions"><button class="button button-outline button-small" id="calculateEstimate">Calculate demo estimate</button><span class="field-hint" id="calcStatus">No calculation until you enter values.</span></div>
+              </div>
+              <details class="panel variations-panel" id="variationsPanel"><summary><span><strong>Price variations</strong><small>Compare staff-defined combinations · lab-grown only</small></span><span class="accordion-chevron">⌄</span></summary>
+                <div class="variation-tools"><label>Filter purity<select id="variationFilter"><option value="">All purities</option><option>9K</option><option>10K</option><option>11K</option><option>14K</option><option>15K</option><option>17K</option><option>18K</option><option>19K</option><option>21K</option><option>22K</option><option>24K</option></select></label><label>Sort by<select id="variationSort"><option value="purity">Purity</option><option value="colour">Metal colour</option><option value="diamondColor">Diamond colour</option></select></label><button type="button" class="button button-outline button-small" id="addVariation">Add current combination</button></div>
+                <div class="table-scroll"><table class="variation-table"><thead><tr><th>Gold purity</th><th>Metal colour</th><th>Diamond colour</th><th>Clarity</th><th>Demo amount</th><th></th></tr></thead><tbody id="variationRows"></tbody></table></div><p class="field-hint" id="variationEmpty">No combinations saved. Add a combination; no prices are generated automatically.</p>
+              </details>
+            </div>
+            <aside class="panel breakdown-panel"><p class="eyebrow">COST BREAKDOWN</p><h2>Estimate summary</h2><div class="labgrown-tag">LAB-GROWN DIAMONDS ONLY</div><div id="costRows" class="cost-rows"></div><div class="cost-total"><span>Final net estimate</span><strong id="finalAmount">—</strong></div><p class="field-hint" id="breakdownNote">Enter the relevant specifications and manual rates to see a demo calculation.</p><button type="button" class="button button-primary full-width" data-continue="5">Review report <span>→</span></button><p class="estimate-disclaimer">Not a quotation or approved 3Soul estimate.</p></aside>
+          </div>
+          <div class="screen-footer"><button class="button button-outline" data-back="5">← Back</button><span class="muted small">Values are for demonstration only</span><button class="button button-primary" data-continue="5">Continue to report <span>→</span></button></div>
+        </section>
+
+        <section class="workflow-screen hidden" id="screen6" data-screen="6">
+          <div class="report-toolbar"><div><span class="tag tag-neutral">Preview</span><span class="muted small">A4 · Print-ready layout</span></div><div><button type="button" class="button button-outline button-small" id="editReport">Edit estimate</button><button type="button" class="button button-outline button-small" id="saveEstimate">Save estimate</button><button type="button" class="button button-primary button-small" id="printReport">Print / Save as PDF</button></div></div>
+          <article class="report-page" id="reportPage">
+            <header class="report-header"><div class="report-brand"><div class="brand-mark">3<span>SOUL</span></div><span>TRUE TO YOU</span></div><div class="report-title"><p>JEWELLERY ESTIMATION</p><h2>Lab-Grown Diamond</h2><span>ESTIMATE PREVIEW · NOT A QUOTATION</span></div></header>
+            <div class="report-meta"><div><span>Estimate number</span><strong id="reportEstimateNo">3S — DRAFT</strong></div><div><span>Date</span><strong id="reportDate"></strong></div><div><span>Customer (optional)</span><input id="customerName" placeholder="Add customer name"></div></div>
+            <div class="report-visuals"><div class="report-image-box"><span>JEWELLERY IMAGE</span><img id="reportJewelleryImage" alt="Jewellery supplied for this estimate"></div><div class="report-cad-box"><span>CAD CONCEPT · DEMO ONLY</span><div class="report-ring-mini"><i></i></div><small>Illustrative geometry · Not manufacturing-ready</small></div></div>
+            <section class="report-section"><h3>Jewellery specifications</h3><div class="report-spec-grid" id="reportSpecs"></div></section>
+            <section class="report-section"><h3>Lab-grown diamond details</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>Group</th><th>Shape</th><th>Size</th><th>Quantity</th><th>Total carat</th><th>Rate / ct</th><th>Component cost</th></tr></thead><tbody id="reportStoneRows"></tbody></table></div></section>
+            <section class="report-section"><h3>Component detail & cost summary</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>Component</th><th>Calculation basis</th><th class="align-right">Amount</th></tr></thead><tbody id="reportCostRows"></tbody></table></div><div class="report-grand-total"><span>Final net estimate</span><strong id="reportFinalAmount">—</strong></div></section>
+            <section class="report-section variation-report-section"><h3>Price variations</h3><div class="table-scroll"><table class="report-table"><thead><tr><th>Purity</th><th>Metal colour</th><th>Diamond colour</th><th>Clarity</th><th>Demo amount</th></tr></thead><tbody id="reportVariationRows"></tbody></table></div></section>
+            <section class="report-section"><h3>Assumptions & notes</h3><p id="reportNotes" class="report-notes">No additional notes provided.</p><p class="report-disclaimer">This frontend demo uses only values manually entered in this browser. It is not an approved 3Soul quotation. Specifications and image-based measurements must be verified by staff. Diamond scope is lab-grown only; no natural diamond pricing is included.</p></section>
+            <footer class="report-footer"><span>3Soul · True To You</span><span>Estimation preview</span></footer>
+          </article>
+          <div class="screen-footer"><button class="button button-outline" data-back="6">← Back</button><span class="muted small">Print dialog can save this page as PDF</span><button class="button button-primary" id="startNewEstimate">Start new estimate <span>＋</span></button></div>
+        </section>
+
+        <footer class="app-footer"><span>3Soul CAD Studio</span><span>AI concept images available · Editable CAD not implemented</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="icon-button modal-close" id="closeModal" aria-label="Close">×</button><span class="round-icon">✧</span><h2 id="modalTitle">Start a new estimate?</h2><p id="modalMessage">This clears the current in-memory draft and image from this browser session.</p><div class="modal-actions"><button class="button button-outline" id="cancelModal">Keep editing</button><button class="button button-primary" id="confirmModalAction">Start new</button></div></div></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

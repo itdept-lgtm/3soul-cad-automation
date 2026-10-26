@@ -1,0 +1,103 @@
+@media (max-width: 1100px) {
+  .sidebar { width: 205px; }
+  .main-area { margin-left: 205px; }
+  .content-wrap { padding-left: 25px; padding-right: 25px; }
+  .topbar { padding: 0 25px; }
+  .cad-layout, .estimate-layout { grid-template-columns: minmax(0, 1fr) 245px; }
+  .cad-views { gap: 12px; }
+}
+
+@media (max-width: 850px) {
+  .sidebar { box-shadow: 8px 0 25px #0001; transform: translateX(-105%); transition: transform .2s; width: 245px; }
+  .sidebar.open { transform: translateX(0); }
+  .main-area { margin-left: 0; }
+  .menu-toggle { display: inline-flex; }
+  .topbar { gap: 10px; padding: 0 20px; }
+  .content-wrap { padding: 26px 20px; }
+  .review-grid { grid-template-columns: 1fr; }
+  .review-status, .breakdown-panel { position: static; }
+  .review-status { order: -1; }
+  .cad-layout, .estimate-layout { grid-template-columns: 1fr; }
+  .cad-specs { display: grid; gap: 0 14px; grid-template-columns: 1fr 1fr; }
+  .cad-specs > .eyebrow, .cad-specs > h3, .cad-specs > .field-hint, .cad-specs > .specs-footer { grid-column: 1 / -1; }
+  .cad-specs > label:first-of-type { grid-column: 1 / -1; }
+  .auth-screen { padding: 3vh 3vw; }
+  .auth-card { padding: 46px 35px; }
+}
+
+@media (max-width: 620px) {
+  .auth-screen { display: block; padding: 0; }
+  .auth-art { border-radius: 0; height: 220px; padding: 12px; }
+  .auth-art img { height: 160px; width: 100%; }
+  .auth-art-copy { display: none; }
+  .auth-card { border: 0; border-radius: 0; min-height: calc(100vh - 220px); padding: 30px 26px; }
+  .auth-card .brand-mark { margin-bottom: 30px; }
+  .topbar { height: 54px; padding: 0 12px; }
+  .breadcrumb { font-size: 10px; gap: 6px; }
+  .demo-pill { font-size: 0; padding: 7px; }
+  .demo-pill .status-dot { height: 7px; width: 7px; }
+  .topbar-actions { gap: 8px; }
+  .help-button { font-size: 0; }
+  .content-wrap { padding: 20px 13px; }
+  .welcome-row { align-items: flex-start; gap: 12px; }
+  .welcome-row h1 { font-size: 24px; }
+  .welcome-row .muted { font-size: 10px; line-height: 1.5; max-width: 225px; }
+  .estimate-badge { padding: 7px; }
+  .estimate-badge strong { font-size: 8px; }
+  .stepper { overflow-x: auto; padding-bottom: 6px; }
+  .step-item { font-size: 8px; gap: 4px; }
+  .step-number { height: 22px; width: 22px; }
+  .step-connector { margin: 0 6px; min-width: 8px; }
+  .upload-layout { grid-template-columns: 1fr; }
+  .upload-copy { padding: 25px 24px 10px; }
+  .upload-copy .round-icon { display: none; }
+  .upload-copy .eyebrow { margin-top: 0; }
+  .upload-copy h2 { font-size: 26px; }
+  .upload-copy h2 br { display: none; }
+  .upload-copy > .muted { font-size: 11px; }
+  .check-list { display: none; }
+  .privacy-note { margin-top: 14px; padding-top: 11px; }
+  .upload-column { border-left: 0; padding: 18px; }
+  .dropzone { min-height: 245px; }
+  .preview-wrap { min-height: 245px; }
+  .upload-actions { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .upload-actions .button { width: 100%; }
+  .screen-footer { flex-wrap: wrap; gap: 10px; }
+  .screen-footer .muted, .screen-footer .small { display: none; }
+  .screen-footer > .button { flex: 1; }
+  .analysis-layout { gap: 20px; grid-template-columns: 1fr; padding: 16px; }
+  .analysis-image-frame { height: 230px; }
+  .analysis-cad-card { gap: 9px; }
+  .analysis-cad-card .text-button { font-size: 10px; }
+  .analysis-results .section-heading { align-items: flex-start; gap: 8px; }
+  .result-grid { gap: 7px; }
+  .stone-summary-values { gap: 12px 4px; grid-template-columns: 1fr 1fr; }
+  .form-grid { gap: 12px 9px; grid-template-columns: 1fr 1fr; }
+  .form-grid input, .form-grid select { padding: 9px 7px; }
+  .review-grid { gap: 10px; }
+  .review-status { padding: 15px; }
+  .cad-toolbar { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .cad-toolbar-actions { width: 100%; }
+  .cad-toolbar-actions button { flex: 1; }
+  .cad-stage { height: 290px; }
+  .cad-source-large { min-height: 180px; }
+  .cad-specs { display: block; }
+  .variation-tools { align-items: stretch; flex-direction: column; }
+  .variation-tools button { width: 100%; }
+  .estimate-spec-panel, .breakdown-panel { padding: 15px; }
+  .estimate-spec-panel .section-heading { align-items: flex-start; gap: 10px; }
+  .estimate-form { grid-template-columns: 1fr 1fr; }
+  .report-toolbar { align-items: flex-start; flex-direction: column; gap: 9px; }
+  .report-toolbar > div:last-child { flex-wrap: wrap; }
+  .report-page { min-height: 0; padding: 27px 18px; }
+  .report-header { gap: 10px; }
+  .report-title h2 { font-size: 16px; }
+  .report-meta { gap: 8px; }
+  .report-visuals { grid-template-columns: 1fr 1fr; }
+  .report-image-box, .report-cad-box { height: 120px; }
+  .report-spec-grid { grid-template-columns: repeat(2,1fr); }
+  .cad-reference-strip { gap: 8px; }
+  .cad-reference-strip img { height: 48px; width: 54px; }
+  .cad-reference-strip small { display: none; }
+  .app-footer { font-size: 8px; }
+}

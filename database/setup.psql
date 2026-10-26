@@ -1,0 +1,31 @@
+\set ON_ERROR_STOP on
+
+SELECT format('CREATE DATABASE %I', 'threesoul')
+WHERE NOT EXISTS (
+    SELECT FROM pg_database WHERE datname = 'threesoul'
+)
+\gexec
+
+\connect threesoul
+
+\ir schema.sql
+
+CREATE TEMP TABLE workbook_import_staging (LIKE raw_master_rows);
+
+\copy workbook_import_staging (source_row_number, source_sheet, item, main_master, master_name, alias1_export_name, alias2_name, alias3_name, alias4_name, alias5_name, alias6_name, alias7_name, alias8_name, alias9_name, alias10_name, rapnet_master, sort_order_no, description, is_round, is_main_shape, is_price_chart) FROM 'database/master_excel_source.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
+
+INSERT INTO raw_master_rows (
+    source_row_number, source_sheet, item, main_master, master_name,
+    alias1_export_name, alias2_name, alias3_name, alias4_name, alias5_name,
+    alias6_name, alias7_name, alias8_name, alias9_name, alias10_name,
+    rapnet_master, sort_order_no, description, is_round, is_main_shape, is_price_chart
+)
+SELECT
+    source_row_number, source_sheet, item, main_master, master_name,
+    alias1_export_name, alias2_name, alias3_name, alias4_name, alias5_name,
+    alias6_name, alias7_name, alias8_name, alias9_name, alias10_name,
+    rapnet_master, sort_order_no, description, is_round, is_main_shape, is_price_chart
+FROM workbook_import_staging
+ON CONFLICT (source_row_number) DO NOTHING;
+
+\ir seed.sql
